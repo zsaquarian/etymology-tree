@@ -19,7 +19,7 @@ export default defineConfig({
 			adapter: adapter()
 		})
 	],
-	optimizeDeps: {
-		include: ['@dagrejs/dagre']
+	ssr: {
+		noExternal: ['@dagrejs/dagre']
 	}
 });
