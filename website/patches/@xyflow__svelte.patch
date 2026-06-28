@@ -1,0 +1,23 @@
+diff --git a/dist/lib/components/KeyHandler/KeyHandler.svelte b/dist/lib/components/KeyHandler/KeyHandler.svelte
+index d5c286a89f9f8cf3543207c8ee96c04ec6bcfbcf..974c61af949c39f739ccba60b75c18870c9465e4 100755
+--- a/dist/lib/components/KeyHandler/KeyHandler.svelte
++++ b/dist/lib/components/KeyHandler/KeyHandler.svelte
+@@ -21,15 +21,15 @@
+ 
+   let { deleteElements } = useSvelteFlow<NodeType, EdgeType>();
+ 
+-  function isKeyObject(key?: KeyDefinition | null): key is KeyDefinitionObject {
++  function isKeyObject(key): key is KeyDefinitionObject {
+     return key !== null && typeof key === 'object';
+   }
+ 
+-  function getModifier(key?: KeyDefinition | null): ShortcutModifierDefinition {
++  function getModifier(key): ShortcutModifierDefinition {
+     return isKeyObject(key) ? key.modifier || [] : [];
+   }
+ 
+-  function getKeyString(key?: KeyDefinition | null): string {
++  function getKeyString(key): string {
+     if (key === null || key === undefined) {
+       // this is a workaround to check if a key is set
+       // if not we won't call the callback
