@@ -11,6 +11,9 @@ importers:
       '@dagrejs/dagre':
         specifier: ^3.0.0
         version: 3.0.0
+      '@svelte-plugins/tooltips':
+        specifier: 4.0.0-beta.1
+        version: 4.0.0-beta.1(svelte@5.56.3(@typescript-eslint/types@8.61.1))
       '@xyflow/svelte':
         specifier: ^1.6.1
         version: 1.6.1(svelte@5.56.3(@typescript-eslint/types@8.61.1))
@@ -292,6 +295,11 @@ packages:
 
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
+
+  '@svelte-plugins/tooltips@4.0.0-beta.1':
+    resolution: {integrity: sha512-MM32DeA6z8Wty9sQfWkCRSQm/t7kbD51gzsYrKuw06YeGsGTgKSyalwe/RQyjoM1Vro7Bpsrd6kPJ0ftIe3Zcg==}
+    peerDependencies:
+      svelte: ^5.0.0
 
   '@svelte-put/shortcut@4.2.0':
     resolution: {integrity: sha512-hqNLo4yEc++SLgAkZUvuwMxIAsii9qjQtTuzfcYVf3xRxa+0HFcfaWFK7LdU3l+15s9SYVNbPB0qQj9CHFqSuw==}
@@ -1459,6 +1467,10 @@ snapshots:
   '@rolldown/pluginutils@1.0.1': {}
 
   '@standard-schema/spec@1.1.0': {}
+
+  '@svelte-plugins/tooltips@4.0.0-beta.1(svelte@5.56.3(@typescript-eslint/types@8.61.1))':
+    dependencies:
+      svelte: 5.56.3(@typescript-eslint/types@8.61.1)
 
   '@svelte-put/shortcut@4.2.0(svelte@5.56.3(@typescript-eslint/types@8.61.1))':
     dependencies:

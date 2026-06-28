@@ -36,6 +36,7 @@
 	},
 	"dependencies": {
 		"@dagrejs/dagre": "^3.0.0",
+		"@svelte-plugins/tooltips": "4.0.0-beta.1",
 		"@xyflow/svelte": "^1.6.1",
 		"fast-csv": "^5.0.7",
 		"hyparquet": "^1.26.1",

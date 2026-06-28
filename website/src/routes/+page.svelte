@@ -1,8 +1,17 @@
 <script lang="ts">
-	import { Controls, type Edge, SvelteFlow, type Node, Background, BackgroundVariant } from '@xyflow/svelte';
+	import {
+		Controls,
+		type Edge,
+		SvelteFlow,
+		type Node,
+		Background,
+		BackgroundVariant
+	} from '@xyflow/svelte';
 	import { onMount } from 'svelte';
 	import dagre from '@dagrejs/dagre';
 	import '@xyflow/svelte/dist/style.css';
+	import WordNode from '$lib/WordNode.svelte';
+	import { tooltip } from '@svelte-plugins/tooltips';
 
 	const connections = $state([] as { source: string; target: string }[]);
 	let newWord = $state('');
@@ -45,35 +54,40 @@
 		};
 	}
 
-	let data: { source: string; target: string; word_family: string }[] = $state([]);
-	const addWord = async (word) => {
-		const rawData = await fetch(`/query?term=${word}`);
+	let data = $state<{ etymology: { lang?: string; words?: string[] }[] }>({});
+	const addWord = async (newWord: string) => {
+		const rawData = await fetch(`/query?term=${newWord}`);
 		data = await rawData.json();
-		data.forEach((val) => {
-			let source = nodes.findIndex((x) => x.data.label === val.source);
-			let target = nodes.findIndex((x) => x.data.label === val.target);
 
-			if (source === -1) {
-				source = nodes.length;
-				nodes = [
-					...nodes,
-					{ id: nodes.length.toString(), position: { x: 0, y: 0 }, data: { label: val.source } }
-				];
+		[{lang: 'English', words: [newWord]}, ...data.etymology].forEach((val, i, arr) => {
+			if (!val.words) return;
+			val.words.forEach((word) => {
+				let index = nodes.findIndex((x) => x.id === word);
+				if (index === -1) {
+					index = nodes.length;
+					nodes.push({
+						id: `${val.lang}-${word}`,
+						position: { x: 0, y: 0 },
+						data: { label: word, tooltip: val.lang },
+						type: 'wordNode'
+					});
+				}
+			if (i !== 0) {
+				const prevWords = arr[i - 1].words;
+				const prevLang = arr[i - 1].lang;
+				if (!prevWords) return;
+				prevWords.forEach((prevWord) => {
+					edges.push({
+						id: `e-${prevLang}-${prevWord}=${val.lang}-${word}`,
+						source: `${val.lang}-${word}`,
+						target: `${prevLang}-${prevWord}`,
+					});
+				});
 			}
-			if (target === -1) {
-				target = nodes.length;
-				nodes = [
-					...nodes,
-					{ id: nodes.length.toString(), position: { x: 0, y: 0 }, data: { label: val.target } }
-				];
-			}
-
-			edges.push({
-				id: `e${source}-${target}`,
-				source: source.toString(),
-				target: target.toString()
 			});
+
 		});
+
 		const layouted = getLayoutedElements(nodes, edges, { direction: 'TB' });
 		nodes = [...layouted.nodes];
 		edges = [...layouted.edges];
@@ -84,14 +98,7 @@
 </script>
 
 <div class="w-screen h-screen">
-	<!-- <Svelvet>
-	{#each nodes as node, i}
-		<Node editable={false} inputs={1} outputs={1} TD label={node.label} id={node.label} let:connect useDefaults>
-		</Node>
-	{/each}
-</Svelvet> -->
-
-	<SvelteFlow bind:nodes bind:edges fitView>
+	<SvelteFlow bind:nodes bind:edges fitView nodeTypes={{wordNode: WordNode}}>
 		<Controls />
 		<Background variant={BackgroundVariant.Dots} />
 	</SvelteFlow>
