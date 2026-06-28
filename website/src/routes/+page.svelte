@@ -8,7 +8,7 @@
 		BackgroundVariant
 	} from '@xyflow/svelte';
 	import { onMount } from 'svelte';
-	import dagre from '@dagrejs/dagre';
+	import { layout, graphlib } from '@dagrejs/dagre';
 	import '@xyflow/svelte/dist/style.css';
 	import WordNode from '$lib/WordNode.svelte';
 	import { tooltip } from '@svelte-plugins/tooltips';
@@ -21,7 +21,7 @@
 	let edges = $state.raw<Edge[]>([]);
 
 	function getLayoutedElements(nodes, edges, options) {
-		const g = new dagre.graphlib.Graph().setDefaultEdgeLabel(() => ({}));
+		const g = new graphlib.Graph().setDefaultEdgeLabel(() => ({}));
 		g.setGraph({ rankdir: options.direction, nodesep: 100, marginx: 100, marginy: 100 });
 
 		edges.forEach((edge) => g.setEdge(edge.source, edge.target));
@@ -33,7 +33,7 @@
 			})
 		);
 
-		dagre.layout(g);
+		layout(g);
 
 		return {
 			nodes: nodes.map((node) => {
